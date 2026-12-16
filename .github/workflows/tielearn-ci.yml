@@ -1,7 +1,9 @@
-name: TieLearn Docker CI
+name: Tielearn CI
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - master
 
 jobs:
   hello:
