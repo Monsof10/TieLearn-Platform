@@ -12,5 +12,11 @@ jobs:
       - name: checkout repo
         uses: actions/checkout@v4
       
+      - name: inspect repp
+        run: |
+          pwd
+          ls -la
+
+      
       - name: say hello
         run: echo "hello from tielearn ci "
