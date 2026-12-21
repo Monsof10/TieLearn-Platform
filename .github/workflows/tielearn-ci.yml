@@ -9,5 +9,8 @@ jobs:
   hello:
     runs-on: ubuntu-latest
     steps:
-      - name: Say hello
-        run: echo "Hello from TieLearn CI!"
+      - name: checkout repo
+        uses: actions/checkout@v4
+      
+      - name: say hello
+        run: echo "hello from tielearn ci "
