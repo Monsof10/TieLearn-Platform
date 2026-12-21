@@ -16,7 +16,7 @@ jobs:
         run: |
           pwd
           ls -la
-          ls -la tielearn-web-app-master
+          ls -la tielearn-web-app-master/tielearn-web-app-master
 
       
       - name: say hello
