@@ -20,7 +20,11 @@ jobs:
       - name: install frontend dep
         working-directory: tielearn-web-app-master/tielearn-web-app-master
         run: npm ci
-   
+
+      - name: build frontend
+        working-directory: tielearn-web-app-master/tielearn-web-app-master
+        run: npm build
+        
       - name: inspect repp
         run: |
           pwd
