@@ -24,6 +24,16 @@ jobs:
       - name: build frontend
         working-directory: tielearn-web-app-master/tielearn-web-app-master
         run: npm run build
+      
+      - name: install playwright browser
+        working-directory: tielearn-web-app-master/tielearn-web-app-master
+        run:  npx playwright install --with-deps chromium
+
+      
+      - name: run playwright tests
+        working-directory: tielearn-web-app-master/tielearn-web-app-master
+        run: npx playwright test
+
 
       - name: inspect repp
         run: |
