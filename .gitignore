@@ -9,3 +9,6 @@ node_modules/
 *.before-modules
 infrastructure/ansible/ssh-lab/ansible-vault
 
+# Playwright
+**/test-results/
+**/playwright-report/
