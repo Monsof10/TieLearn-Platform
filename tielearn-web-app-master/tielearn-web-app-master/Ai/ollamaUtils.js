@@ -2,20 +2,36 @@ import OpenAI from "openai";
 
 
 
-const apiKey  =""
+let openai = null;
 
+const getOpenAIClient = () => {
+  const apiKey =
+    process.env.NEXT_PUBLIC_OPENAI_API_KEY || process.env.OPENAI_API_KEY;
 
-const openai = new OpenAI({
-  apiKey: apiKey,
-  dangerouslyAllowBrowser: true
-});
+  if (!apiKey) {
+    return null;
+  }
+
+  if (!openai) {
+    openai = new OpenAI({
+      apiKey,
+      dangerouslyAllowBrowser: true,
+    });
+  }
+
+  return openai;
+};
 
 export const getOllamaResponse = async (prompt) => {
   try {
     if (!prompt) {
       throw new Error("Prompt is required");
     }
-    const completion = await openai.chat.completions.create({
+    const client = getOpenAIClient();
+    if (!client) {
+      return "L'assistant IA n'est pas configuré pour le moment (clé API OpenAI manquante).";
+    }
+    const completion = await client.chat.completions.create({
       model: "gpt-4.1-nano",
       messages: [
         { role: "system", content: "You are a cybersecurity expert. Be concise and direct." },
