@@ -23,8 +23,8 @@ jobs:
 
       - name: build frontend
         working-directory: tielearn-web-app-master/tielearn-web-app-master
-        run: npm build
-        
+        run: npm run build
+
       - name: inspect repp
         run: |
           pwd
