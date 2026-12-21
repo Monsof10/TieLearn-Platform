@@ -12,6 +12,15 @@ jobs:
       - name: checkout repo
         uses: actions/checkout@v4
       
+      - name: setup node.js
+        uses: actions/setup@v7
+        with:
+          node-version: 24
+
+      - name: install frontend dep
+        working-directory: tielearn-web-app-master/tielearn-web-app-master
+        run: npm ci
+   
       - name: inspect repp
         run: |
           pwd
