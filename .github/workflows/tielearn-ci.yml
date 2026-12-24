@@ -15,6 +15,9 @@ jobs:
     steps:
       - name: checkout repo
         uses: actions/checkout@v4
+
+      - name: Display app env
+        run: echo "app env is ${{ vars.APP_ENV }}"      
       
       - name: setup node.js
         uses: actions/setup-node@v7
