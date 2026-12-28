@@ -12,77 +12,34 @@ on:
 permissions: 
   contents: read 
 
+
 jobs:
-  hello:
-    runs-on: ubuntu-latest
+    prechecks:
+      runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        node-version: [22,24]
-    steps:
-      - name: checkout repo
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-          
-      - name: Display app env
-        run: echo "app env is ${{ vars.APP_ENV }}" 
-        
-      - name: check demo api key
-        env:
-          DEMO_API_KEY: ${{ secrets.DEMO_API_KEY }}
-        run: |
-          if [ -n "$DEMO_API_KEY" ]; then 
-            echo " demo api key is confgured " 
-          else 
-            echo " demo api key is not confgured "
-            exit 1
-          fi       
-      
-      - name: setup node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: ${{ matrix.node-version }}
-          cache: 'npm'
-          cache-dependency-path: tielearn-web-app-master/tielearn-web-app-master/package-lock.json
+      steps:
+        - name: Display app env
+          run: echo "app env is ${{ vars.APP_ENV }}"
 
-      - name: install frontend dep
-        working-directory: tielearn-web-app-master/tielearn-web-app-master
-        run: npm ci
+        - name: check demo api key
+          env:
+            DEMO_API_KEY: ${{ secrets.DEMO_API_KEY }}
+          run: |
+            if [ -n "$DEMO_API_KEY" ]; then
+              echo "demo api key is configured"
+            else
+              echo "demo api key is not configured"
+              exit 1
+            fi
+    
+    frontend: 
+      needs: prechecks
 
-      - name: audit frontend deps 
-        working-directory: tielearn-web-app-master/tielearn-web-app-master
-        run: npm audit --audit-level=high 
+      strategy:
+        matrix:
+          node-version: ['22' , '24']
 
-      - name: build frontend
-        working-directory: tielearn-web-app-master/tielearn-web-app-master
-        run: npm run build
-      
-      - name: install playwright browser
-        working-directory: tielearn-web-app-master/tielearn-web-app-master
-        run:  npx playwright install --with-deps chromium
+      uses: ./.github/workflows/reusable-frontend.yml
 
-      
-      - name: run playwright tests
-        working-directory: tielearn-web-app-master/tielearn-web-app-master
-        run: npx playwright test
-
-      - name: upload playwright test report 
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: playwright-report-node-${{ matrix.node-version }}
-          path: tielearn-web-app-master/tielearn-web-app-master/playwright-report/
-          retention-days: 7
-
-
-
-      - name: inspect repp
-        run: |
-          pwd
-          ls -la
-          ls -la tielearn-web-app-master/tielearn-web-app-master
-
-      
-      - name: say hello
-        run: echo "hello from tielearn ci "
+      with:
+        node-version: ${{ matrix.node-version }}
