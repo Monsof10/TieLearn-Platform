@@ -44,6 +44,10 @@ jobs:
         working-directory: tielearn-web-app-master/tielearn-web-app-master
         run: npm ci
 
+      - name: audit frontend deps 
+        working-directory: tielearn-web-app-master/tielearn-web-app-master
+        run: npm audit --audit-level=high 
+
       - name: build frontend
         working-directory: tielearn-web-app-master/tielearn-web-app-master
         run: npm run build
