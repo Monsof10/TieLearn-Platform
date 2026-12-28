@@ -39,6 +39,8 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+          cache: 'npm'
+          cache-dependency-path: tielearn-web-app-master/tielearn-web-app-master/package-lock.json
 
       - name: install frontend dep
         working-directory: tielearn-web-app-master/tielearn-web-app-master
